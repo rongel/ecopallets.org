@@ -2,14 +2,17 @@ const header = document.querySelector("[data-header]");
 const menu = document.querySelector("[data-menu]");
 const nav = document.querySelector("[data-nav]");
 const year = document.querySelector("#year");
-const form = document.querySelector("#contact-form");
+const form = document.querySelector("#apply-form");
 const status = document.querySelector("#form-status");
+const branchSelect = document.querySelector("#sucursal");
+const branchField = document.querySelector("[data-sucursal]");
+const companyLine = document.querySelector("[data-empresa]");
 const CONTACT_EMAIL = "contacto@ecopallets.org";
 
 if (year) year.textContent = String(new Date().getFullYear());
 
 function onScroll() {
-  header.classList.toggle("is-stuck", window.scrollY > 8);
+  header.classList.toggle("is-stuck", window.scrollY > 24);
 }
 onScroll();
 window.addEventListener("scroll", onScroll, { passive: true });
@@ -27,18 +30,28 @@ nav.addEventListener("click", (event) => {
   }
 });
 
-document.querySelectorAll("[data-filter]").forEach((button) => {
+function destino() {
+  return form.querySelector("input[name='destino']:checked").value;
+}
+
+function showDestino() {
+  const branch = destino() === "sucursal";
+  branchField.hidden = !branch;
+  companyLine.hidden = branch;
+  branchSelect.required = branch;
+}
+
+form.querySelectorAll("input[name='destino']").forEach((input) => {
+  input.addEventListener("change", showDestino);
+});
+
+document.querySelectorAll("[data-branch]").forEach((button) => {
   button.addEventListener("click", () => {
-    const filter = button.dataset.filter;
-    document.querySelectorAll("[data-filter]").forEach((item) => {
-      const on = item === button;
-      item.classList.toggle("is-on", on);
-      item.setAttribute("aria-pressed", on ? "true" : "false");
-    });
-    document.querySelectorAll(".plant").forEach((plant) => {
-      const show = filter === "all" || plant.dataset.country === filter;
-      plant.hidden = !show;
-    });
+    form.querySelector("input[value='sucursal']").checked = true;
+    branchSelect.value = button.dataset.branch;
+    showDestino();
+    document.querySelector("#postula").scrollIntoView();
+    branchSelect.focus();
   });
 });
 
@@ -48,23 +61,35 @@ form.addEventListener("submit", (event) => {
   const nombre = String(data.get("nombre") || "").trim();
   const email = String(data.get("email") || "").trim();
   const telefono = String(data.get("telefono") || "").trim();
-  const asunto = String(data.get("asunto") || "Contacto web").trim();
+  const puesto = String(data.get("puesto") || "").trim();
   const mensaje = String(data.get("mensaje") || "").trim();
+  const sucursal = String(data.get("sucursal") || "").trim();
+  const esSucursal = destino() === "sucursal";
 
   if (!nombre || !email || !mensaje || !email.includes("@")) {
     status.textContent = "Completa nombre, email y mensaje.";
     return;
   }
+  if (esSucursal && !sucursal) {
+    status.textContent = "Elige la sucursal.";
+    branchSelect.focus();
+    return;
+  }
 
+  const donde = esSucursal ? sucursal : "Eco Service LLC";
+  const asunto = `Postulación · ${donde}`;
   const body = [
+    `Destino: ${esSucursal ? "Sucursal" : "Empresa"}`,
+    `Empresa o sucursal: ${donde}`,
     `Nombre: ${nombre}`,
     `Email: ${email}`,
     `Teléfono: ${telefono || "—"}`,
+    `Puesto: ${puesto || "—"}`,
     "",
     mensaje
   ].join("\n");
 
   window.location.href =
     `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(body)}`;
-  status.textContent = `Se abrió tu correo para enviar el mensaje a ${CONTACT_EMAIL}.`;
+  status.textContent = `Postulación a ${donde}. Se abrió tu correo.`;
 });
