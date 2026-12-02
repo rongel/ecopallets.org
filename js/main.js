@@ -6,7 +6,8 @@ const form = document.querySelector("#apply-form");
 const status = document.querySelector("#form-status");
 const branchSelect = document.querySelector("#sucursal");
 const companyLine = document.querySelector("[data-empresa]");
-const APPLY_BASE = "https://www.nebulosa.online/FormulariosWeb/apply";
+const branchField = document.querySelector("[data-sucursal]");
+const INTAKE_URL = "https://www.nebulosa.online/FormulariosWeb/api/public/apply/intake";
 
 if (year) year.textContent = String(new Date().getFullYear());
 
@@ -34,7 +35,10 @@ function destino() {
 }
 
 function showDestino() {
-  companyLine.hidden = destino() !== "empresa";
+  const company = destino() === "empresa";
+  companyLine.hidden = !company;
+  branchField.hidden = company;
+  branchSelect.required = !company;
 }
 
 form.querySelectorAll("input[name='destino']").forEach((input) => {
@@ -53,18 +57,55 @@ document.querySelectorAll("[data-branch]").forEach((button) => {
   });
 });
 
-form.addEventListener("submit", (event) => {
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
+  const data = new FormData(form);
+  const kind = destino();
   const option = branchSelect.selectedOptions[0];
-  const slug = option?.dataset.slug || "";
-  if (!branchSelect.value) {
-    status.textContent = "Elige la sucursal donde se registrará la postulación.";
-    branchSelect.focus();
-    return;
+  const payload = {
+    destino: kind,
+    fullName: String(data.get("nombre") || "").trim(),
+    email: String(data.get("email") || "").trim(),
+    phone: String(data.get("telefono") || "").trim(),
+    position: String(data.get("puesto") || "").trim(),
+    message: String(data.get("mensaje") || "").trim()
+  };
+
+  if (kind === "sucursal") {
+    if (!branchSelect.value) {
+      status.textContent = "Elige la sucursal donde se registrará la postulación.";
+      branchSelect.focus();
+      return;
+    }
+    payload.plantSlug = option?.dataset.slug || "";
+    payload.plantLabel = option?.textContent?.trim() || "";
   }
-  if (!slug) {
-    status.textContent = "Esa sucursal todavía no está habilitada en el sistema de postulaciones.";
-    return;
+
+  const button = form.querySelector("button[type='submit']");
+  button.disabled = true;
+  status.textContent = "Enviando…";
+  try {
+    const response = await fetch(INTAKE_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(payload)
+    });
+    let body = null;
+    try { body = await response.json(); } catch { body = null; }
+    if (!response.ok || body?.success === false) {
+      status.textContent = body?.message || "No se pudo registrar la postulación.";
+      return;
+    }
+    const number = body?.data?.applicationNumber;
+    status.textContent = number
+      ? `Postulación registrada. Número ${number}.`
+      : "Postulación registrada.";
+    form.reset();
+    form.querySelector("input[value='empresa']").checked = true;
+    showDestino();
+  } catch {
+    status.textContent = "No se pudo contactar el sistema de postulaciones. Intenta de nuevo.";
+  } finally {
+    button.disabled = false;
   }
-  window.location.href = `${APPLY_BASE}/${encodeURIComponent(slug)}?lang=es`;
 });

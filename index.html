@@ -145,7 +145,7 @@
         <div>
           <p class="kicker">Postula</p>
           <h2>A la empresa o a una sucursal.</h2>
-          <p>La postulación se registra en el sistema, en la sucursal que elijas. El formulario oficial pide los datos de empleo y queda en las postulaciones de esa planta.</p>
+          <p>Completa tus datos aquí. La postulación se envía al sistema y queda registrada, sin salir de esta página.</p>
           <p class="mail"><a href="mailto:contacto@ecopallets.org">contacto@ecopallets.org</a></p>
         </div>
         <form class="form" id="apply-form" novalidate>
@@ -162,10 +162,10 @@
               <small>Una planta</small>
             </label>
           </fieldset>
-          <p class="company-line" data-empresa>Eco Service LLC. Igual se guarda en una sucursal.</p>
-          <label>
+          <p class="company-line" data-empresa>Eco Service LLC</p>
+          <label data-sucursal>
             Sucursal
-            <select name="sucursal" id="sucursal" required>
+            <select name="sucursal" id="sucursal">
               <option value="">Elige una sucursal</option>
               <option value="salt-lake">Salt Lake City, Utah</option>
               <option value="tulsa">Tulsa, Oklahoma</option>
@@ -175,8 +175,32 @@
               <option value="dallas" data-slug="tx-plant">Dallas, Texas</option>
             </select>
           </label>
+          <div class="form-row">
+            <label>
+              Nombre
+              <input name="nombre" type="text" autocomplete="name" required maxlength="300">
+            </label>
+            <label>
+              Correo
+              <input name="email" type="email" autocomplete="email" required maxlength="256">
+            </label>
+          </div>
+          <div class="form-row">
+            <label>
+              Teléfono
+              <input name="telefono" type="tel" autocomplete="tel" maxlength="64">
+            </label>
+            <label>
+              Puesto
+              <input name="puesto" type="text" maxlength="200">
+            </label>
+          </div>
+          <label>
+            Mensaje
+            <textarea name="mensaje" rows="4" maxlength="700"></textarea>
+          </label>
           <div class="form-foot">
-            <button class="btn btn-solid" type="submit">Continuar al formulario</button>
+            <button class="btn btn-solid" type="submit">Enviar postulación</button>
             <p class="form-status" id="form-status" role="status"></p>
           </div>
         </form>
