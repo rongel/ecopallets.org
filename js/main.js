@@ -61,17 +61,6 @@ form.querySelectorAll("input[name='destino']").forEach((input) => {
 });
 showDestino();
 
-document.querySelectorAll("[data-branch]").forEach((button) => {
-  button.addEventListener("click", () => {
-    form.querySelector("input[value='sucursal']").checked = true;
-    const match = [...branchSelect.options].find((option) => option.textContent === button.dataset.branch);
-    if (match) branchSelect.value = match.value;
-    showDestino();
-    syncForm();
-    document.querySelector("#postula").scrollIntoView();
-  });
-});
-
 branchSelect.addEventListener("change", syncForm);
 form.addEventListener("submit", (event) => {
   event.preventDefault();

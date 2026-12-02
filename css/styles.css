@@ -51,7 +51,7 @@ fieldset { border: 0; margin: 0; padding: 0; }
 }
 .skip:focus { top: 12px; }
 .wrap { width: min(var(--wrap), calc(100% - 40px)); margin-inline: auto; }
-#nosotros, #sucursales, #postula, #sucursal { scroll-margin-top: 120px; }
+#nosotros, #sucursales, #postula, #solicitud, #sucursal { scroll-margin-top: 120px; }
 
 .site-header {
   position: fixed;
@@ -274,6 +274,7 @@ fieldset { border: 0; margin: 0; padding: 0; }
 }
 .intro p, .postula p { color: #3c4b63; font-size: 1.05rem; max-width: 46ch; }
 .section-head { margin-bottom: 28px; }
+.section-head p { margin-top: 8px; max-width: 54ch; color: #3c4b63; }
 .section-branches { background: #e7eef8; }
 .services {
   display: grid;
@@ -312,7 +313,6 @@ fieldset { border: 0; margin: 0; padding: 0; }
   color: white;
   text-align: left;
   padding: 20px;
-  cursor: pointer;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -337,8 +337,28 @@ fieldset { border: 0; margin: 0; padding: 0; }
   line-height: 0.95;
   margin-top: 6px;
 }
-.branch:hover { transform: translateY(-2px); }
-.branch:focus-visible { outline-color: var(--blue); }
+.hire {
+  background: var(--blue);
+  color: white;
+  padding: 40px 0;
+}
+.hire-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+.hire .kicker { margin-bottom: 8px; color: #d7e6ff; }
+.hire-title {
+  margin: 0 0 8px;
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+  color: white;
+}
+.hire p { max-width: 48ch; color: rgba(255, 255, 255, 0.88); }
+.hire .btn { flex: none; }
 
 .band {
   position: relative;
@@ -499,8 +519,9 @@ textarea { resize: vertical; }
 
 @media (max-width: 900px) {
   .site-header { inset: 8px 8px auto 8px; }
-  .gallery, .services, .branches, .band-grid, .postula, .footer-grid { grid-template-columns: 1fr 1fr; }
+  .gallery, .services, .branches, .band-grid, .postula, .footer-grid, .hire-inner { grid-template-columns: 1fr 1fr; }
   .postula, .footer-grid, .gallery { grid-template-columns: 1fr; }
+  .hire-inner { display: grid; justify-items: start; }
   .header-cta { display: none; }
   .menu-btn { display: inline-block; }
   .nav {
@@ -519,7 +540,9 @@ textarea { resize: vertical; }
 }
 
 @media (max-width: 640px) {
-  .services, .branches, .band-grid, .form-row, .choice { grid-template-columns: 1fr; }
+  .services, .branches, .band-grid, .form-row, .choice, .hire-inner { grid-template-columns: 1fr; }
+  .hire-inner { display: grid; }
+  .hire .btn { justify-self: start; }
   .gallery img { height: 280px; }
   .section { padding: 64px 0; }
   .hero h1 { font-size: 2.7rem; }
