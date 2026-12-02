@@ -406,12 +406,21 @@ fieldset { border: 0; margin: 0; padding: 0; }
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  background-image:
-    linear-gradient(180deg, rgba(6, 18, 40, 0.05), rgba(6, 18, 40, 0.82)),
-    url("../assets/pallet-wall.jpg");
-  background-size: cover;
+  --photo: url("../assets/pallet-wall.jpg");
+  --shade: linear-gradient(180deg, rgba(6, 18, 40, 0.08), rgba(6, 18, 40, 0.78));
+  background-image: var(--shade), var(--photo);
+  background-size: cover, 185%;
+  background-position: center, var(--pos, center);
   transition: transform 0.2s ease;
 }
+.branch-plant { --photo: url("../assets/plant-real.jpg"); }
+.branch-wall { --photo: url("../assets/pallet-wall.jpg"); }
+.branch:nth-child(1) { --shade: linear-gradient(165deg, rgba(4, 18, 42, 0.15), rgba(6, 24, 58, 0.8)); }
+.branch:nth-child(2) { --shade: linear-gradient(180deg, rgba(18, 72, 150, 0.05), rgba(5, 22, 52, 0.72)); }
+.branch:nth-child(3) { --shade: linear-gradient(200deg, rgba(8, 40, 90, 0.1), rgba(3, 14, 36, 0.82)); }
+.branch:nth-child(4) { --shade: linear-gradient(180deg, rgba(40, 110, 190, 0.08), rgba(8, 28, 64, 0.74)); }
+.branch:nth-child(5) { --shade: linear-gradient(145deg, rgba(6, 18, 40, 0.2), rgba(10, 36, 78, 0.78)); }
+.branch:nth-child(6) { --shade: linear-gradient(180deg, rgba(12, 60, 130, 0.12), rgba(4, 16, 40, 0.8)); }
 .branch.is-new { min-height: 280px; box-shadow: 0 18px 40px rgba(12, 78, 168, 0.28); }
 .branch span {
   font-size: 12px;
