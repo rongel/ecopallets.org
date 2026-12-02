@@ -218,10 +218,12 @@ if (referDialog && referButton) {
     const button = referDialog.querySelector("[data-share=copy]");
     try {
       await navigator.clipboard.writeText(applyLink());
-      button.textContent = EcoLang.t("refer.copied");
-      setTimeout(() => { button.textContent = EcoLang.t("refer.copy"); }, 1600);
+      const label = button.querySelector("[data-i18n]") || button;
+      label.textContent = EcoLang.t("refer.copied");
+      setTimeout(() => { label.textContent = EcoLang.t("refer.copy"); }, 1600);
     } catch {
-      button.textContent = applyLink();
+      const label = button.querySelector("[data-i18n]") || button;
+      label.textContent = applyLink();
     }
   });
   if (more) {

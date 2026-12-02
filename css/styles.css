@@ -259,18 +259,39 @@ fieldset { border: 0; margin: 0; padding: 0; }
 .share-grid button {
   display: flex;
   align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  border-radius: 999px;
+  justify-content: flex-start;
+  gap: 10px;
+  min-height: 48px;
+  padding: 6px 12px 6px 8px;
+  border-radius: 14px;
   border: 1px solid var(--line-dark);
-  background: var(--paper);
+  background: white;
   text-decoration: none;
   font-weight: 600;
   font-size: 14px;
   cursor: pointer;
+  text-align: left;
 }
 .share-grid a:hover,
 .share-grid button:hover { background: #e7eef8; }
+.share-grid [hidden] { display: none !important; }
+.share-ico {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: white;
+}
+.share-ico svg { width: 16px; height: 16px; display: block; }
+.share-ico.wa { background: #25d366; }
+.share-ico.mail { background: var(--blue); }
+.share-ico.fb { background: #1877f2; }
+.share-ico.in { background: #0a66c2; }
+.share-ico.x { background: #111111; }
+.share-ico.copy { background: #0f766e; }
+.share-ico.more { background: #475569; }
 .share-close {
   margin-top: 14px;
   border: 0;
