@@ -5,6 +5,15 @@ const status = document.querySelector("#form-status");
 
 let loadToken = 0;
 let current = null;
+let lastSlug = "";
+
+function tr(key) {
+  return window.EcoLang ? EcoLang.t(key) : key;
+}
+
+function uiLang() {
+  return window.EcoLang ? EcoLang.lang() : "es";
+}
 
 function todayIso() {
   const date = new Date();
@@ -16,6 +25,7 @@ function todayIso() {
 function clearForm() {
   loadToken += 1;
   current = null;
+  lastSlug = "";
   fieldsHost.hidden = true;
   fieldsHost.innerHTML = "";
   actions.hidden = true;
@@ -109,7 +119,7 @@ function control(field, jobs, documents) {
     select.dataset.fieldType = type;
     const empty = document.createElement("option");
     empty.value = "";
-    empty.textContent = "Selecciona";
+    empty.textContent = tr("form.select");
     select.append(empty);
     const name = (field.internalName || "").toLowerCase();
     const purpose = (field.systemPurpose || "").toLowerCase();
@@ -119,7 +129,7 @@ function control(field, jobs, documents) {
     items.forEach((item) => {
       const option = document.createElement("option");
       option.value = item.value || item.code;
-      option.textContent = item.label || item.nameEs || item.nameEn || option.value;
+      option.textContent = item.label || (uiLang() === "en" ? item.nameEn : item.nameEs) || item.nameEs || item.nameEn || option.value;
       select.append(option);
     });
     return select;
@@ -177,7 +187,7 @@ function control(field, jobs, documents) {
     const clear = document.createElement("button");
     clear.type = "button";
     clear.className = "linkish";
-    clear.textContent = "Borrar firma";
+    clear.textContent = tr("form.clearSign");
     clear.addEventListener("click", () => context.clearRect(0, 0, canvas.width, canvas.height));
     box._empty = () => {
       const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
@@ -207,7 +217,7 @@ function renderRepeatable(field, children) {
   const add = document.createElement("button");
   add.type = "button";
   add.className = "linkish";
-  add.textContent = "Agregar empleador anterior";
+  add.textContent = tr("form.addEmployer");
   add.addEventListener("click", () => {
     const card = document.createElement("div");
     card.className = "rep-card";
@@ -224,7 +234,7 @@ function renderRepeatable(field, children) {
     const remove = document.createElement("button");
     remove.type = "button";
     remove.className = "linkish";
-    remove.textContent = "Quitar";
+    remove.textContent = tr("form.remove");
     remove.addEventListener("click", () => card.remove());
     card.append(remove);
     list.append(card);
@@ -383,17 +393,20 @@ function collect() {
 
 async function load(slug) {
   const token = ++loadToken;
+  lastSlug = slug;
   current = null;
+  const lang = uiLang();
   fieldsHost.hidden = true;
   fieldsHost.innerHTML = "";
   actions.hidden = true;
-  status.textContent = "Cargando la solicitud…";
+  status.textContent = tr("form.loading");
+  const headers = { Accept: "application/json", "Accept-Language": lang };
   try {
     const [plant, form, jobs, documents] = await Promise.all([
-      fetch(`${API}/api/public/apply/${encodeURIComponent(slug)}?lang=es`, { headers: { Accept: "application/json" } }).then(readJson),
-      fetch(`${API}/api/public/forms/ea-application?lang=es`, { headers: { Accept: "application/json" } }).then(readJson),
-      fetch(`${API}/api/public/job-positions?lang=es`, { headers: { Accept: "application/json" } }).then(readJson),
-      fetch(`${API}/api/public/document-types?lang=es`, { headers: { Accept: "application/json" } }).then(readJson)
+      fetch(`${API}/api/public/apply/${encodeURIComponent(slug)}?lang=${lang}`, { headers }).then(readJson),
+      fetch(`${API}/api/public/forms/ea-application?lang=${lang}`, { headers }).then(readJson),
+      fetch(`${API}/api/public/job-positions?lang=${lang}`, { headers }).then(readJson),
+      fetch(`${API}/api/public/document-types?lang=${lang}`, { headers }).then(readJson)
     ]);
     if (token !== loadToken) return;
     current = { slug, plant, form };
@@ -401,57 +414,58 @@ async function load(slug) {
     status.textContent = "";
   } catch {
     if (token !== loadToken) return;
-    status.textContent = "No se pudo cargar la solicitud. El sistema de postulaciones todavía no acepta el envío desde esta página.";
+    status.textContent = tr("form.cors");
   }
 }
 
 async function submit() {
   if (!current) {
-    status.textContent = "Elige una sucursal habilitada para cargar la solicitud.";
+    status.textContent = tr("form.choose");
     return;
   }
   const invalid = missingRequired();
   if (invalid) {
-    status.textContent = "Completa los datos marcados.";
+    status.textContent = tr("form.missing");
     invalid.scrollIntoView({ block: "center" });
     return;
   }
   const button = actions.querySelector("button");
   button.disabled = true;
-  status.textContent = "Enviando…";
+  const lang = uiLang();
+  status.textContent = tr("form.sending");
   const payload = collect();
   const body = new FormData();
   body.append("answers", JSON.stringify(payload.answers));
-  body.append("lang", "es");
+  body.append("lang", lang);
   body.append("plantSlug", current.slug);
   if (current.plant.plantFormId) body.append("plantFormId", current.plant.plantFormId);
   body.append("clientMeta", JSON.stringify({
     collectedAt: new Date().toISOString(),
     pageUrl: location.href,
-    language: navigator.language || "es"
+    language: lang
   }));
   payload.files.forEach(({ fieldId, file }) => body.append(`file_${fieldId}`, file));
   try {
-    const response = await fetch(`${API}/api/public/forms/ea-application/submit?lang=es`, {
+    const response = await fetch(`${API}/api/public/forms/ea-application/submit?lang=${lang}`, {
       method: "POST",
       body,
       headers: { Accept: "application/json" }
     });
     const json = await response.json();
     if (!response.ok || json.success === false) {
-      throw new Error(json.message || "No se pudo registrar la postulación.");
+      throw new Error(json.message || tr("form.failSave"));
     }
     const number = json.data?.submissionNumber;
     fieldsHost.innerHTML = "";
     actions.hidden = true;
     current = null;
     status.textContent = number
-      ? `${json.data.successMessage || "Postulación registrada."} Número ${number}.`
-      : (json.data?.successMessage || json.message || "Postulación registrada.");
+      ? `${json.data.successMessage || tr("form.saved")} ${tr("form.number")} ${number}.`
+      : (json.data?.successMessage || json.message || tr("form.saved"));
   } catch (error) {
     status.textContent = error instanceof TypeError
-      ? "No se pudo contactar el sistema de postulaciones."
-      : (error.message || "No se pudo registrar la postulación.");
+      ? tr("form.failContact")
+      : (error.message || tr("form.failSave"));
   } finally {
     button.disabled = false;
   }
@@ -460,4 +474,8 @@ async function submit() {
 fieldsHost.addEventListener("input", applyRules);
 fieldsHost.addEventListener("change", applyRules);
 
-window.EcoApply = { load, clear: clearForm, submit };
+function setLang() {
+  if (lastSlug) load(lastSlug);
+}
+
+window.EcoApply = { load, clear: clearForm, submit, setLang };

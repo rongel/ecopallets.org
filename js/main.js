@@ -19,7 +19,7 @@ window.addEventListener("scroll", onScroll, { passive: true });
 menu.addEventListener("click", () => {
   const open = nav.classList.toggle("is-open");
   menu.setAttribute("aria-expanded", open ? "true" : "false");
-  menu.querySelector(".sr-only").textContent = open ? "Cerrar menú" : "Abrir menú";
+  menu.querySelector(".sr-only").textContent = open ? EcoLang.t("menu.close") : EcoLang.t("menu.open");
 });
 
 nav.addEventListener("click", (event) => {
@@ -49,7 +49,7 @@ function syncForm() {
   }
   if (!slug) {
     EcoApply.clear();
-    status.textContent = "Esa sucursal todavía no está habilitada para la solicitud completa.";
+    status.textContent = EcoLang.t("branch.unavailable");
     return;
   }
   EcoApply.load(slug, option.textContent.trim());

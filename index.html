@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,650&family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261202b">
+  <link rel="stylesheet" href="css/styles.css?v=20261202e">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -22,18 +22,22 @@
   </script>
 </head>
 <body>
-  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <a class="skip" href="#contenido" data-i18n="skip">Saltar al contenido</a>
 
   <header class="site-header" data-header>
     <a class="brand" href="#inicio" aria-label="Ecopallets, inicio">
       <img src="assets/logo-mark.png" alt="" width="1940" height="658">
     </a>
     <nav class="nav" id="nav" data-nav>
-      <a href="#nosotros">Nosotros</a>
-      <a href="#sucursales">Sucursales</a>
-      <a href="#postula">Postula</a>
+      <a href="#nosotros" data-i18n="nav.about">Nosotros</a>
+      <a href="#sucursales" data-i18n="nav.branches">Sucursales</a>
+      <a href="#postula" data-i18n="nav.apply">Postula</a>
     </nav>
-    <a class="btn btn-light header-cta" href="#postula">Postula</a>
+    <div class="lang" role="group" data-i18n-aria="lang.label">
+      <button type="button" data-lang="es" aria-pressed="true" onclick="EcoLang.set('es')">ES</button>
+      <button type="button" data-lang="en" aria-pressed="false" onclick="EcoLang.set('en')">EN</button>
+    </div>
+    <a class="btn btn-light header-cta" href="#postula" data-i18n="nav.apply">Postula</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" data-menu>
       <span class="sr-only">Abrir menú</span>
       <span></span><span></span>
@@ -42,18 +46,18 @@
 
   <main id="contenido">
     <section class="hero" id="inicio">
-      <img src="assets/plant-real.jpg" alt="Ruma de pallets azules en planta">
+      <img src="assets/plant-real.jpg" alt="Ruma de pallets azules en planta" data-i18n-alt="gallery.plantAlt">
       <div class="hero-copy wrap">
-        <p class="eyebrow">Eco Service LLC · Estados Unidos</p>
-        <h1>Valoramos el respeto y la seguridad de nuestros trabajadores.</h1>
-        <p class="lede">Acondicionamos el pallet para que vuelva a circular. Seis sucursales, un solo estándar.</p>
+        <p class="eyebrow" data-i18n="hero.eyebrow">Eco Service LLC · Estados Unidos</p>
+        <h1 data-i18n="hero.title">Valoramos el respeto y la seguridad de nuestros trabajadores.</h1>
+        <p class="lede" data-i18n="hero.lede">Acondicionamos el pallet para que vuelva a circular. Seis sucursales, un solo estándar.</p>
         <div class="hero-actions">
-          <a class="btn btn-light" href="#postula">Postula</a>
-          <a class="btn btn-ghost" href="#sucursales">Ver sucursales</a>
+          <a class="btn btn-light" href="#postula" data-i18n="nav.apply">Postula</a>
+          <a class="btn btn-ghost" href="#sucursales" data-i18n="hero.branches">Ver sucursales</a>
         </div>
         <ul class="hero-stats">
-          <li><strong>06</strong><span>sucursales</span></li>
-          <li><strong>01</strong><span>estándar de planta</span></li>
+          <li><strong>06</strong><span data-i18n="stat.branches">sucursales</span></li>
+          <li><strong>01</strong><span data-i18n="stat.standard">estándar de planta</span></li>
         </ul>
       </div>
     </section>
@@ -65,39 +69,39 @@
       </div>
     </div>
 
-    <section class="gallery" aria-label="Pallets en planta">
+    <section class="gallery" aria-label="Pallets en planta" data-i18n-aria="gallery.aria">
       <figure>
-        <img src="assets/pallet-wall.jpg" alt="Muro de pallets azules apilados">
-        <figcaption>El pallet vuelve a circular.</figcaption>
+        <img src="assets/pallet-wall.jpg" alt="Muro de pallets azules apilados" data-i18n-alt="gallery.alt">
+        <figcaption data-i18n="gallery.caption">El pallet vuelve a circular.</figcaption>
       </figure>
     </section>
 
     <section class="section" id="nosotros">
       <div class="wrap intro">
         <p class="kicker">Eco Service LLC</p>
-        <h2>Reparamos el pallet y lo devolvemos a la cadena.</h2>
-        <p>La planta clasifica, repara y deja el pallet en el estándar del pooling. El trabajo es operacional: madera, control y un flujo que no se detiene.</p>
+        <h2 data-i18n="about.title">Reparamos el pallet y lo devolvemos a la cadena.</h2>
+        <p data-i18n="about.text">La planta clasifica, repara y deja el pallet en el estándar del pooling. El trabajo es operacional: madera, control y un flujo que no se detiene.</p>
       </div>
       <div class="wrap services">
         <article>
           <span>01</span>
-          <h3>Clasificación</h3>
-          <p>Cada pallet entra, se revisa y sigue el camino que le corresponde.</p>
+          <h3 data-i18n="svc.sort">Clasificación</h3>
+          <p data-i18n="svc.sortText">Cada pallet entra, se revisa y sigue el camino que le corresponde.</p>
         </article>
         <article>
           <span>02</span>
-          <h3>Reparación</h3>
-          <p>Madera y armado para devolverlo a la medida del mandante.</p>
+          <h3 data-i18n="svc.repair">Reparación</h3>
+          <p data-i18n="svc.repairText">Madera y armado para devolverlo a la medida del mandante.</p>
         </article>
         <article>
           <span>03</span>
-          <h3>Estándar de planta</h3>
-          <p>Vuelve a circular solo cuando cumple la especificación.</p>
+          <h3 data-i18n="svc.standard">Estándar de planta</h3>
+          <p data-i18n="svc.standardText">Vuelve a circular solo cuando cumple la especificación.</p>
         </article>
         <article>
           <span>04</span>
-          <h3>La gente primero</h3>
-          <p>Respeto y seguridad en el puesto, antes que el volumen del turno.</p>
+          <h3 data-i18n="svc.people">La gente primero</h3>
+          <p data-i18n="svc.peopleText">Respeto y seguridad en el puesto, antes que el volumen del turno.</p>
         </article>
       </div>
     </section>
@@ -105,8 +109,8 @@
     <section class="section section-branches" id="sucursales">
       <div class="wrap">
         <div class="section-head">
-          <p class="kicker">Sucursales</p>
-          <h2>Seis plantas. Elige dónde postular.</h2>
+          <p class="kicker" data-i18n="nav.branches">Sucursales</p>
+          <h2 data-i18n="branches.title">Seis plantas. Elige dónde postular.</h2>
         </div>
         <div class="branches">
           <button type="button" class="branch" data-branch="Salt Lake City, Utah" style="background-position: 0% 20%">
@@ -130,7 +134,7 @@
             <strong>Spokane</strong>
           </button>
           <button type="button" class="branch is-new" data-branch="Dallas, Texas" style="background-position: 90% 60%">
-            <span>Texas · Nueva</span>
+            <span data-i18n="branch.new">Texas · Nueva</span>
             <strong>Dallas</strong>
           </button>
         </div>
@@ -140,14 +144,14 @@
     <section class="band">
       <div class="wrap band-grid">
         <article>
-          <p class="kicker">Misión</p>
-          <h2>Nuestra misión</h2>
-          <p>Somos una empresa en la cual nuestros clientes delegan sus tareas operacionales y logísticas, a través del Outsourcing. Nuestra empresa tiene como fin aportar valor agregado en cada una de las tareas que se nos encomienda, rentabilizando las operaciones a través del trabajo en equipo, liderazgo, la creatividad y la excelencia operacional.</p>
+          <p class="kicker" data-i18n="mission.kicker">Misión</p>
+          <h2 data-i18n="mission.title">Nuestra misión</h2>
+          <p data-i18n="mission.text">Somos una empresa en la cual nuestros clientes delegan sus tareas operacionales y logísticas, a través del Outsourcing. Nuestra empresa tiene como fin aportar valor agregado en cada una de las tareas que se nos encomienda, rentabilizando las operaciones a través del trabajo en equipo, liderazgo, la creatividad y la excelencia operacional.</p>
         </article>
         <article>
-          <p class="kicker">Visión</p>
-          <h2>Nuestra visión</h2>
-          <p>Queremos ser una empresa de excelencia, moderna y vigente en el tiempo a través de la cual nuestros clientes puedan alcanzar sus metas cualitativas y cuantitativas a un costo razonable, lo anterior es posible a través de la dedicación y amor que nuestros colaboradores y trabajadores entregan día a día en las labores que realizamos, nuestro futuro como empresa está en nuestro equipo.</p>
+          <p class="kicker" data-i18n="vision.kicker">Visión</p>
+          <h2 data-i18n="vision.title">Nuestra visión</h2>
+          <p data-i18n="vision.text">Queremos ser una empresa de excelencia, moderna y vigente en el tiempo a través de la cual nuestros clientes puedan alcanzar sus metas cualitativas y cuantitativas a un costo razonable, lo anterior es posible a través de la dedicación y amor que nuestros colaboradores y trabajadores entregan día a día en las labores que realizamos, nuestro futuro como empresa está en nuestro equipo.</p>
         </article>
       </div>
     </section>
@@ -155,30 +159,30 @@
     <section class="section" id="postula">
       <div class="wrap postula">
         <div>
-          <p class="kicker">Postula</p>
-          <h2>A la empresa o a una sucursal.</h2>
-          <p>La solicitud de empleo pide todos los datos: identidad, puesto, empleo anterior, educación, documentos y firma. Se completa en esta página y queda registrada en la sucursal.</p>
+          <p class="kicker" data-i18n="nav.apply">Postula</p>
+          <h2 data-i18n="apply.title">A la empresa o a una sucursal.</h2>
+          <p data-i18n="apply.text">La solicitud de empleo pide todos los datos: identidad, puesto, empleo anterior, educación, documentos y firma. Se completa en esta página y queda registrada en la sucursal.</p>
           <p class="mail"><a href="mailto:contacto@ecopallets.org">contacto@ecopallets.org</a></p>
         </div>
         <form class="form" id="apply-form" novalidate>
           <fieldset class="choice">
-            <legend>Postulo a</legend>
+            <legend data-i18n="apply.to">Postulo a</legend>
             <label class="pick">
               <input type="radio" name="destino" value="empresa" checked>
-              <span>Empresa</span>
+              <span data-i18n="apply.company">Empresa</span>
               <small>Eco Service LLC</small>
             </label>
             <label class="pick">
               <input type="radio" name="destino" value="sucursal">
-              <span>Sucursal</span>
-              <small>Una planta</small>
+              <span data-i18n="apply.branch">Sucursal</span>
+              <small data-i18n="apply.plant">Una planta</small>
             </label>
           </fieldset>
-          <p class="company-line" data-empresa>Eco Service LLC. Elige la sucursal donde se registra la solicitud.</p>
+          <p class="company-line" data-empresa data-i18n="apply.companyLine">Eco Service LLC. Elige la sucursal donde se registra la solicitud.</p>
           <label data-sucursal>
-            Sucursal
+            <span data-i18n="branch.label">Sucursal</span>
             <select name="sucursal" id="sucursal" required>
-              <option value="">Elige una sucursal</option>
+              <option value="" data-i18n="branch.choose">Elige una sucursal</option>
               <option value="salt-lake">Salt Lake City, Utah</option>
               <option value="tulsa">Tulsa, Oklahoma</option>
               <option value="oklahoma-city">Oklahoma City, Oklahoma</option>
@@ -189,7 +193,7 @@
           </label>
           <div id="application-fields" hidden></div>
           <div class="form-foot" id="application-actions" hidden>
-            <button class="btn btn-solid" type="submit">Enviar postulación</button>
+            <button class="btn btn-solid" type="submit" data-i18n="apply.send">Enviar postulación</button>
           </div>
           <p class="form-status" id="form-status" role="status"></p>
         </form>
@@ -202,21 +206,22 @@
       <a class="brand" href="#inicio">
         <img src="assets/logo-mark.png" alt="" width="1940" height="658">
       </a>
-      <p>Eco Service LLC. Acondicionamiento de pallets en Estados Unidos.</p>
-      <nav aria-label="Pie de página">
-        <a href="#nosotros">Nosotros</a>
-        <a href="#sucursales">Sucursales</a>
-        <a href="#postula">Postula</a>
+      <p data-i18n="footer.about">Eco Service LLC. Acondicionamiento de pallets en Estados Unidos.</p>
+      <nav aria-label="Pie de página" data-i18n-aria="footer.nav">
+        <a href="#nosotros" data-i18n="nav.about">Nosotros</a>
+        <a href="#sucursales" data-i18n="nav.branches">Sucursales</a>
+        <a href="#postula" data-i18n="nav.apply">Postula</a>
         <a href="https://ecopallets.cl/">Chile</a>
       </nav>
     </div>
     <div class="wrap footer-base">
       <small>© <span id="year">2026</span> Ecopallets</small>
-      <small>Foto: Herder3, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</small>
+      <small><span data-i18n="photo">Foto</span>: Herder3, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</small>
     </div>
   </footer>
 
-  <script src="js/apply.js?v=20261202b"></script>
-  <script src="js/main.js?v=20261202b"></script>
+  <script src="js/i18n.js?v=20261202e"></script>
+  <script src="js/apply.js?v=20261202e"></script>
+  <script src="js/main.js?v=20261202e"></script>
 </body>
 </html>
