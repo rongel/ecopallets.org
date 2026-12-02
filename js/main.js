@@ -88,7 +88,62 @@ form.querySelectorAll("input[name='destino']").forEach((input) => {
 });
 showDestino();
 
-branchSelect.addEventListener("change", syncForm);
+const plantPoints = {
+  "salt-lake": [40.7608, -111.891],
+  tulsa: [36.154, -95.9928],
+  "oklahoma-city": [35.4676, -97.5164],
+  tolleson: [33.4504, -112.2586],
+  spokane: [47.6588, -117.426],
+  dallas: [32.7767, -96.797]
+};
+
+let plantLocked = false;
+
+function distanceKm(lat1, lng1, lat2, lng2) {
+  const toRad = (value) => value * Math.PI / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLng = toRad(lng2 - lng1);
+  const a = Math.sin(dLat / 2) ** 2
+    + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+  return 6371 * 2 * Math.asin(Math.sqrt(a));
+}
+
+function preselectPlant(lat, lng) {
+  if (plantLocked || branchSelect.value) return;
+  let chosen = "";
+  let best = Infinity;
+  Object.entries(plantPoints).forEach(([value, point]) => {
+    const km = distanceKm(lat, lng, point[0], point[1]);
+    if (km < best) {
+      best = km;
+      chosen = value;
+    }
+  });
+  if (!chosen || ![...branchSelect.options].some((option) => option.value === chosen)) return;
+  branchSelect.value = chosen;
+  syncForm();
+}
+
+function readGeo(json) {
+  const lat = Number(json.latitude);
+  const lng = Number(json.longitude);
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+  return { lat, lng };
+}
+
+fetch("https://get.geojs.io/v1/ip/geo.json")
+  .then((response) => response.json())
+  .then((json) => readGeo(json) || Promise.reject())
+  .catch(() => fetch("https://ipwho.is/").then((response) => response.json()).then(readGeo))
+  .then((position) => {
+    if (position) preselectPlant(position.lat, position.lng);
+  })
+  .catch(() => {});
+
+branchSelect.addEventListener("change", (event) => {
+  if (event.isTrusted) plantLocked = true;
+  syncForm();
+});
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   EcoApply.submit();
