@@ -242,12 +242,14 @@ fieldset { border: 0; margin: 0; padding: 0; }
 .branch:focus-visible { outline-color: var(--blue); }
 
 .band { background: var(--blue-deep); color: white; padding: 28px 0 72px; }
+.band h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); }
 .band-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
 .band article {
+  min-width: 0;
   padding: 28px 8px 8px;
   border-top: 1px solid rgba(255, 255, 255, 0.2);
 }
-.band p { color: rgba(255, 255, 255, 0.78); max-width: 42ch; }
+.band p { color: rgba(255, 255, 255, 0.78); max-width: 100%; }
 
 .postula {
   display: grid;
