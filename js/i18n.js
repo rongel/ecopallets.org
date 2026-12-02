@@ -220,9 +220,7 @@ function setLang(code) {
 }
 
 const saved = localStorage.getItem("eco-lang");
-document.documentElement.lang = saved === "en" || saved === "es"
-  ? saved
-  : ((navigator.language || "").toLowerCase().startsWith("en") ? "en" : "es");
+document.documentElement.lang = saved === "es" ? "es" : "en";
 applyLanguage();
 
 document.addEventListener("click", (event) => {

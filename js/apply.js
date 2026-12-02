@@ -13,7 +13,7 @@ function tr(key) {
 }
 
 function uiLang() {
-  return window.EcoLang ? EcoLang.lang() : "es";
+  return window.EcoLang ? EcoLang.lang() : "en";
 }
 
 function todayIso() {
