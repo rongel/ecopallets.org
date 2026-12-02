@@ -1,3 +1,4 @@
+(() => {
 const API = "https://www.nebulosa.online/FormulariosWeb";
 const fieldsHost = document.querySelector("#application-fields");
 const actions = document.querySelector("#application-actions");
@@ -479,3 +480,4 @@ function setLang() {
 }
 
 window.EcoApply = { load, clear: clearForm, submit, setLang };
+})();

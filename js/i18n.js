@@ -1,3 +1,4 @@
+(() => {
 const copy = {
   es: {
     "meta.title": "Ecopallets — Acondicionamiento de pallets en Estados Unidos",
@@ -185,3 +186,4 @@ document.addEventListener("click", (event) => {
 });
 
 window.EcoLang = { t, lang: currentLang, apply: applyLanguage, set: setLang };
+})();

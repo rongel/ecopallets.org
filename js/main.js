@@ -1,3 +1,4 @@
+(() => {
 const header = document.querySelector("[data-header]");
 const menu = document.querySelector("[data-menu]");
 const nav = document.querySelector("[data-nav]");
@@ -76,3 +77,4 @@ form.addEventListener("submit", (event) => {
   event.preventDefault();
   EcoApply.submit();
 });
+})();
