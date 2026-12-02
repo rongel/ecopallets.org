@@ -145,7 +145,7 @@
         <div>
           <p class="kicker">Postula</p>
           <h2>A la empresa o a una sucursal.</h2>
-          <p>Empresa es Eco Service LLC, para cualquier planta. Sucursal es una de las seis. El mensaje sale con ese destino.</p>
+          <p>La postulación se registra en el sistema, en la sucursal que elijas. El formulario oficial pide los datos de empleo y queda en las postulaciones de esa planta.</p>
           <p class="mail"><a href="mailto:contacto@ecopallets.org">contacto@ecopallets.org</a></p>
         </div>
         <form class="form" id="apply-form" novalidate>
@@ -162,45 +162,21 @@
               <small>Una planta</small>
             </label>
           </fieldset>
-          <p class="company-line" data-empresa>Eco Service LLC</p>
-          <label data-sucursal hidden>
+          <p class="company-line" data-empresa>Eco Service LLC. Igual se guarda en una sucursal.</p>
+          <label>
             Sucursal
-            <select name="sucursal" id="sucursal">
+            <select name="sucursal" id="sucursal" required>
               <option value="">Elige una sucursal</option>
-              <option>Salt Lake City, Utah</option>
-              <option>Tulsa, Oklahoma</option>
-              <option>Oklahoma City, Oklahoma</option>
-              <option>Tolleson, Arizona</option>
-              <option>Spokane, Washington</option>
-              <option>Dallas, Texas</option>
+              <option value="salt-lake">Salt Lake City, Utah</option>
+              <option value="tulsa">Tulsa, Oklahoma</option>
+              <option value="oklahoma-city">Oklahoma City, Oklahoma</option>
+              <option value="tolleson">Tolleson, Arizona</option>
+              <option value="spokane">Spokane, Washington</option>
+              <option value="dallas" data-slug="tx-plant">Dallas, Texas</option>
             </select>
           </label>
-          <div class="form-row">
-            <label>
-              Nombre
-              <input name="nombre" type="text" autocomplete="name" required>
-            </label>
-            <label>
-              Email
-              <input name="email" type="email" autocomplete="email" required>
-            </label>
-          </div>
-          <div class="form-row">
-            <label>
-              Teléfono
-              <input name="telefono" type="tel" autocomplete="tel">
-            </label>
-            <label>
-              Puesto
-              <input name="puesto" type="text" placeholder="Operación, mantención, supervisión">
-            </label>
-          </div>
-          <label>
-            Mensaje
-            <textarea name="mensaje" rows="5" required placeholder="Cuéntanos en qué planta puedes trabajar y qué experiencia tienes."></textarea>
-          </label>
           <div class="form-foot">
-            <button class="btn btn-light" type="submit">Enviar postulación</button>
+            <button class="btn btn-solid" type="submit">Continuar al formulario</button>
             <p class="form-status" id="form-status" role="status"></p>
           </div>
         </form>

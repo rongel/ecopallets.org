@@ -5,9 +5,8 @@ const year = document.querySelector("#year");
 const form = document.querySelector("#apply-form");
 const status = document.querySelector("#form-status");
 const branchSelect = document.querySelector("#sucursal");
-const branchField = document.querySelector("[data-sucursal]");
 const companyLine = document.querySelector("[data-empresa]");
-const CONTACT_EMAIL = "contacto@ecopallets.org";
+const APPLY_BASE = "https://www.nebulosa.online/FormulariosWeb/apply";
 
 if (year) year.textContent = String(new Date().getFullYear());
 
@@ -35,20 +34,19 @@ function destino() {
 }
 
 function showDestino() {
-  const branch = destino() === "sucursal";
-  branchField.hidden = !branch;
-  companyLine.hidden = branch;
-  branchSelect.required = branch;
+  companyLine.hidden = destino() !== "empresa";
 }
 
 form.querySelectorAll("input[name='destino']").forEach((input) => {
   input.addEventListener("change", showDestino);
 });
+showDestino();
 
 document.querySelectorAll("[data-branch]").forEach((button) => {
   button.addEventListener("click", () => {
     form.querySelector("input[value='sucursal']").checked = true;
-    branchSelect.value = button.dataset.branch;
+    const match = [...branchSelect.options].find((option) => option.textContent === button.dataset.branch);
+    if (match) branchSelect.value = match.value;
     showDestino();
     document.querySelector("#postula").scrollIntoView();
     branchSelect.focus();
@@ -57,39 +55,16 @@ document.querySelectorAll("[data-branch]").forEach((button) => {
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
-  const data = new FormData(form);
-  const nombre = String(data.get("nombre") || "").trim();
-  const email = String(data.get("email") || "").trim();
-  const telefono = String(data.get("telefono") || "").trim();
-  const puesto = String(data.get("puesto") || "").trim();
-  const mensaje = String(data.get("mensaje") || "").trim();
-  const sucursal = String(data.get("sucursal") || "").trim();
-  const esSucursal = destino() === "sucursal";
-
-  if (!nombre || !email || !mensaje || !email.includes("@")) {
-    status.textContent = "Completa nombre, email y mensaje.";
-    return;
-  }
-  if (esSucursal && !sucursal) {
-    status.textContent = "Elige la sucursal.";
+  const option = branchSelect.selectedOptions[0];
+  const slug = option?.dataset.slug || "";
+  if (!branchSelect.value) {
+    status.textContent = "Elige la sucursal donde se registrará la postulación.";
     branchSelect.focus();
     return;
   }
-
-  const donde = esSucursal ? sucursal : "Eco Service LLC";
-  const asunto = `Postulación · ${donde}`;
-  const body = [
-    `Destino: ${esSucursal ? "Sucursal" : "Empresa"}`,
-    `Empresa o sucursal: ${donde}`,
-    `Nombre: ${nombre}`,
-    `Email: ${email}`,
-    `Teléfono: ${telefono || "—"}`,
-    `Puesto: ${puesto || "—"}`,
-    "",
-    mensaje
-  ].join("\n");
-
-  window.location.href =
-    `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(body)}`;
-  status.textContent = `Postulación a ${donde}. Se abrió tu correo.`;
+  if (!slug) {
+    status.textContent = "Esa sucursal todavía no está habilitada en el sistema de postulaciones.";
+    return;
+  }
+  window.location.href = `${APPLY_BASE}/${encodeURIComponent(slug)}?lang=es`;
 });
