@@ -7,7 +7,9 @@ const status = document.querySelector("#form-status");
 const branchSelect = document.querySelector("#sucursal");
 const companyLine = document.querySelector("[data-empresa]");
 const branchField = document.querySelector("[data-sucursal]");
-const INTAKE_URL = "https://www.nebulosa.online/FormulariosWeb/api/public/apply/intake";
+const official = document.querySelector("#official-form");
+const frame = document.querySelector("#apply-frame");
+const APPLY_PAGE = "https://www.nebulosa.online/FormulariosWeb/apply";
 
 if (year) year.textContent = String(new Date().getFullYear());
 
@@ -35,10 +37,30 @@ function destino() {
 }
 
 function showDestino() {
-  const company = destino() === "empresa";
-  companyLine.hidden = !company;
-  branchField.hidden = company;
-  branchSelect.required = !company;
+  companyLine.hidden = destino() !== "empresa";
+  branchField.hidden = false;
+  branchSelect.required = true;
+}
+
+function syncForm() {
+  const option = branchSelect.selectedOptions[0];
+  const slug = option?.dataset.slug || "";
+  if (!branchSelect.value) {
+    official.hidden = true;
+    frame.removeAttribute("src");
+    status.textContent = "";
+    return;
+  }
+  if (!slug) {
+    official.hidden = true;
+    frame.removeAttribute("src");
+    status.textContent = "Esa sucursal todavía no está habilitada para la solicitud completa.";
+    return;
+  }
+  const next = `${APPLY_PAGE}/${encodeURIComponent(slug)}?lang=es`;
+  if (frame.getAttribute("src") !== next) frame.src = next;
+  official.hidden = false;
+  status.textContent = "";
 }
 
 form.querySelectorAll("input[name='destino']").forEach((input) => {
@@ -52,60 +74,13 @@ document.querySelectorAll("[data-branch]").forEach((button) => {
     const match = [...branchSelect.options].find((option) => option.textContent === button.dataset.branch);
     if (match) branchSelect.value = match.value;
     showDestino();
+    syncForm();
     document.querySelector("#postula").scrollIntoView();
-    branchSelect.focus();
   });
 });
 
-form.addEventListener("submit", async (event) => {
+branchSelect.addEventListener("change", syncForm);
+form.addEventListener("submit", (event) => {
   event.preventDefault();
-  const data = new FormData(form);
-  const kind = destino();
-  const option = branchSelect.selectedOptions[0];
-  const payload = {
-    destino: kind,
-    fullName: String(data.get("nombre") || "").trim(),
-    email: String(data.get("email") || "").trim(),
-    phone: String(data.get("telefono") || "").trim(),
-    position: String(data.get("puesto") || "").trim(),
-    message: String(data.get("mensaje") || "").trim()
-  };
-
-  if (kind === "sucursal") {
-    if (!branchSelect.value) {
-      status.textContent = "Elige la sucursal donde se registrará la postulación.";
-      branchSelect.focus();
-      return;
-    }
-    payload.plantSlug = option?.dataset.slug || "";
-    payload.plantLabel = option?.textContent?.trim() || "";
-  }
-
-  const button = form.querySelector("button[type='submit']");
-  button.disabled = true;
-  status.textContent = "Enviando…";
-  try {
-    const response = await fetch(INTAKE_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(payload)
-    });
-    let body = null;
-    try { body = await response.json(); } catch { body = null; }
-    if (!response.ok || body?.success === false) {
-      status.textContent = body?.message || "No se pudo registrar la postulación.";
-      return;
-    }
-    const number = body?.data?.applicationNumber;
-    status.textContent = number
-      ? `Postulación registrada. Número ${number}.`
-      : "Postulación registrada.";
-    form.reset();
-    form.querySelector("input[value='empresa']").checked = true;
-    showDestino();
-  } catch {
-    status.textContent = "No se pudo contactar el sistema de postulaciones. Intenta de nuevo.";
-  } finally {
-    button.disabled = false;
-  }
+  syncForm();
 });
