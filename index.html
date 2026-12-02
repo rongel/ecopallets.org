@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,650&family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=20261202">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -51,12 +51,24 @@
           <a class="btn btn-light" href="#postula">Postula</a>
           <a class="btn btn-ghost" href="#sucursales">Ver sucursales</a>
         </div>
+        <ul class="hero-stats">
+          <li><strong>06</strong><span>sucursales</span></li>
+          <li><strong>01</strong><span>estándar de planta</span></li>
+        </ul>
       </div>
     </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Salt Lake City</span><span>Tulsa</span><span>Oklahoma City</span><span>Tolleson</span><span>Spokane</span><span>Dallas</span>
+        <span>Salt Lake City</span><span>Tulsa</span><span>Oklahoma City</span><span>Tolleson</span><span>Spokane</span><span>Dallas</span>
+      </div>
+    </div>
 
     <section class="gallery" aria-label="Pallets en planta">
       <figure>
         <img src="assets/pallet-wall.jpg" alt="Muro de pallets azules apilados">
+        <figcaption>El pallet vuelve a circular.</figcaption>
       </figure>
     </section>
 
@@ -117,7 +129,7 @@
             <span>Washington</span>
             <strong>Spokane</strong>
           </button>
-          <button type="button" class="branch" data-branch="Dallas, Texas" style="background-position: 90% 60%">
+          <button type="button" class="branch is-new" data-branch="Dallas, Texas" style="background-position: 90% 60%">
             <span>Texas · Nueva</span>
             <strong>Dallas</strong>
           </button>
