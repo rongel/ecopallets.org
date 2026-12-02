@@ -353,14 +353,55 @@ fieldset { border: 0; margin: 0; padding: 0; }
   gap: 28px;
   align-items: start;
 }
-.official { min-width: 0; }
-.apply-frame, #apply-frame {
+#application-fields { display: grid; gap: 14px; }
+.field { display: grid; gap: 6px; font-size: 13px; font-weight: 600; }
+.app-section h3 { font-size: 1.7rem; margin: 10px 0 0; }
+.field-help, .legal { color: #3c4b63; font-size: 14px; font-weight: 400; }
+.legal {
+  margin: 0;
+  max-height: 160px;
+  overflow: auto;
+  padding: 12px 14px;
+  background: var(--paper);
+  border-radius: 12px;
+}
+.yesno { display: flex; flex-wrap: wrap; gap: 8px; }
+.yesno label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line-dark);
+  border-radius: 999px;
+  font-weight: 500;
+}
+.yesno input { width: auto; }
+.yesno label:has(input:checked) { background: var(--blue-deep); color: white; border-color: var(--blue-deep); }
+.sig-pad {
   width: 100%;
-  height: min(1100px, 82vh);
+  height: 160px;
+  background: white;
+  border: 1px dashed var(--line-dark);
+  border-radius: 12px;
+  touch-action: none;
+  cursor: crosshair;
+}
+.rep-card {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--line-dark);
+  border-radius: 12px;
+}
+.linkish {
+  justify-self: start;
   border: 0;
-  border-radius: 22px;
-  background: #f4f7fb;
-  box-shadow: 0 24px 50px rgba(7, 17, 31, 0.12);
+  background: transparent;
+  color: var(--blue);
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
 }
 .mail { margin-top: 18px; }
 .mail a { color: var(--blue); font-weight: 600; }

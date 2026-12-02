@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,650&family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261202">
+  <link rel="stylesheet" href="css/styles.css?v=20261202b">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -187,11 +187,12 @@
               <option value="dallas" data-slug="tx-plant">Dallas, Texas</option>
             </select>
           </label>
+          <div id="application-fields" hidden></div>
+          <div class="form-foot" id="application-actions" hidden>
+            <button class="btn btn-solid" type="submit">Enviar postulación</button>
+          </div>
           <p class="form-status" id="form-status" role="status"></p>
         </form>
-        <div class="official" id="official-form" hidden>
-          <iframe id="apply-frame" title="Solicitud de empleo"></iframe>
-        </div>
       </div>
     </section>
   </main>
@@ -215,6 +216,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="js/apply.js?v=20261202b"></script>
+  <script src="js/main.js?v=20261202b"></script>
 </body>
 </html>

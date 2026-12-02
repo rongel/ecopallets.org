@@ -7,9 +7,6 @@ const status = document.querySelector("#form-status");
 const branchSelect = document.querySelector("#sucursal");
 const companyLine = document.querySelector("[data-empresa]");
 const branchField = document.querySelector("[data-sucursal]");
-const official = document.querySelector("#official-form");
-const frame = document.querySelector("#apply-frame");
-const APPLY_PAGE = "https://www.nebulosa.online/FormulariosWeb/apply";
 
 if (year) year.textContent = String(new Date().getFullYear());
 
@@ -46,21 +43,16 @@ function syncForm() {
   const option = branchSelect.selectedOptions[0];
   const slug = option?.dataset.slug || "";
   if (!branchSelect.value) {
-    official.hidden = true;
-    frame.removeAttribute("src");
+    EcoApply.clear();
     status.textContent = "";
     return;
   }
   if (!slug) {
-    official.hidden = true;
-    frame.removeAttribute("src");
+    EcoApply.clear();
     status.textContent = "Esa sucursal todavía no está habilitada para la solicitud completa.";
     return;
   }
-  const next = `${APPLY_PAGE}/${encodeURIComponent(slug)}?lang=es`;
-  if (frame.getAttribute("src") !== next) frame.src = next;
-  official.hidden = false;
-  status.textContent = "";
+  EcoApply.load(slug, option.textContent.trim());
 }
 
 form.querySelectorAll("input[name='destino']").forEach((input) => {
@@ -82,5 +74,5 @@ document.querySelectorAll("[data-branch]").forEach((button) => {
 branchSelect.addEventListener("change", syncForm);
 form.addEventListener("submit", (event) => {
   event.preventDefault();
-  syncForm();
+  EcoApply.submit();
 });
