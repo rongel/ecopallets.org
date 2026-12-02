@@ -40,6 +40,33 @@ function showDestino() {
   branchSelect.required = true;
 }
 
+function plantMatches(option, plant) {
+  const text = option.textContent.toLowerCase();
+  const city = (plant.city || "").toLowerCase();
+  const name = (plant.name || "").toLowerCase();
+  const state = (plant.stateName || "").toLowerCase();
+  if (city && text.includes(city)) return true;
+  if (name && text.includes(name)) return true;
+  return state && text.includes(state);
+}
+
+function bindPlants(plants) {
+  [...branchSelect.options].filter((option) => option.value).forEach((option) => {
+    const matches = plants.filter((plant) => plant.slug && plantMatches(option, plant));
+    if (matches.length === 1) option.dataset.slug = matches[0].slug;
+  });
+  if (branchSelect.value) syncForm();
+}
+
+fetch("https://www.nebulosa.online/FormulariosWeb/api/public/apply/plants", {
+  headers: { Accept: "application/json" }
+})
+  .then((response) => response.json())
+  .then((json) => {
+    if (Array.isArray(json?.data)) bindPlants(json.data);
+  })
+  .catch(() => {});
+
 function syncForm() {
   const option = branchSelect.selectedOptions[0];
   const slug = option?.dataset.slug || "";
