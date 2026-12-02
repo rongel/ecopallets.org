@@ -66,4 +66,33 @@ form.addEventListener("submit", (event) => {
   event.preventDefault();
   EcoApply.submit();
 });
+
+const visitLine = document.querySelector(".visits");
+const visitCount = document.querySelector("#visit-count");
+const visitUrl = "https://counter.itzadetunji.com/track?type=website&url=" + encodeURIComponent("https://ecopallets.org");
+
+let visitsTotal = null;
+
+function showVisits(total) {
+  visitsTotal = total;
+  visitCount.textContent = Number(total).toLocaleString(document.documentElement.lang === "en" ? "en-US" : "es");
+  visitLine.hidden = false;
+}
+
+if (visitLine && visitCount) {
+  const seen = sessionStorage.getItem("eco-visit") === "1";
+  fetch(seen ? `${visitUrl}&preview=1` : visitUrl)
+    .then((response) => response.json())
+    .then((json) => {
+      const total = json?.data?.total_visits;
+      if (typeof total !== "number") return;
+      showVisits(total);
+      sessionStorage.setItem("eco-visit", "1");
+    })
+    .catch(() => {});
+  document.addEventListener("click", (event) => {
+    if (visitsTotal == null || !event.target.closest("[data-lang]")) return;
+    showVisits(visitsTotal);
+  });
+}
 })();
