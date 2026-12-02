@@ -99,6 +99,23 @@ const plantPoints = {
 
 let plantLocked = false;
 
+function selectPlantFromLink() {
+  const requested = new URL(location.href).searchParams.get("planta");
+  if (!requested) return;
+  const option = [...branchSelect.options].find((item) => item.value === requested);
+  if (!option) return;
+  plantLocked = true;
+  const branchRadio = form.querySelector("input[name='destino'][value='sucursal']");
+  if (branchRadio) {
+    branchRadio.checked = true;
+    showDestino();
+  }
+  branchSelect.value = requested;
+  syncForm();
+}
+
+selectPlantFromLink();
+
 function distanceKm(lat1, lng1, lat2, lng2) {
   const toRad = (value) => value * Math.PI / 180;
   const dLat = toRad(lat2 - lat1);
@@ -183,8 +200,10 @@ const referButton = document.querySelector("[data-refer]");
 
 function applyLink() {
   const url = new URL(location.href);
+  const planta = url.searchParams.get("planta");
   url.hash = "postula";
   url.search = "";
+  if (planta) url.searchParams.set("planta", planta);
   return url.href;
 }
 
