@@ -168,11 +168,14 @@ fieldset { border: 0; margin: 0; padding: 0; }
   justify-content: flex-end;
   padding: calc(var(--header) + 8vh) 0 16px;
 }
-.hero-copy::before {
+.eyebrow {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.eyebrow::before {
   content: "";
-  position: absolute;
-  left: 0;
-  top: calc(var(--header) + 9vh);
   width: 72px;
   height: 6px;
   border-radius: 999px;
