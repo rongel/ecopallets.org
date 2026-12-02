@@ -128,6 +128,8 @@ fieldset { border: 0; margin: 0; padding: 0; }
 .btn-solid { background: var(--blue-deep); color: white; }
 .btn-solid:hover { background: var(--blue); }
 .btn-light:hover { background: #d7e6fb; }
+.btn-line { background: transparent; color: white; border-color: rgba(255, 255, 255, 0.75); }
+.btn-line:hover { background: white; color: var(--blue-deep); }
 .btn-ghost { background: transparent; color: white; border-color: rgba(255, 255, 255, 0.7); }
 .btn-ghost:hover { background: white; color: var(--blue-deep); }
 .btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
@@ -139,7 +141,7 @@ fieldset { border: 0; margin: 0; padding: 0; }
   position: relative;
   min-height: 100vh;
   display: grid;
-  align-items: end;
+  grid-template-rows: 1fr auto;
   color: white;
   overflow: hidden;
 }
@@ -161,7 +163,10 @@ fieldset { border: 0; margin: 0; padding: 0; }
 .hero-copy {
   position: relative;
   z-index: 1;
-  padding: calc(var(--header) + 16vh) 0 84px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: calc(var(--header) + 8vh) 0 16px;
 }
 .hero-copy::before {
   content: "";
@@ -193,7 +198,7 @@ fieldset { border: 0; margin: 0; padding: 0; }
   display: flex;
   gap: 28px;
   list-style: none;
-  margin: 36px 0 0;
+  margin: 20px 0 0;
   padding: 0;
 }
 .hero-stats strong {
@@ -210,6 +215,70 @@ fieldset { border: 0; margin: 0; padding: 0; }
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.72);
+}
+
+.apply-banner {
+  position: relative;
+  z-index: 1;
+  background: rgba(6, 18, 40, 0.78);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(12px);
+  padding: 12px 0;
+}
+.apply-banner-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+.apply-banner p { color: rgba(255, 255, 255, 0.82); max-width: 46ch; }
+.apply-banner strong {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--serif);
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  letter-spacing: -0.03em;
+  color: white;
+}
+.apply-banner-actions { display: flex; flex-wrap: wrap; gap: 10px; flex: none; }
+
+.share {
+  width: min(420px, calc(100% - 32px));
+  border: 0;
+  border-radius: 22px;
+  padding: 22px;
+  color: var(--ink);
+  background: white;
+  box-shadow: 0 24px 60px rgba(7, 17, 31, 0.28);
+}
+.share::backdrop { background: rgba(6, 18, 40, 0.55); }
+.share h2 { font-size: 1.9rem; margin-bottom: 8px; }
+.share p { color: #3c4b63; margin-bottom: 16px; }
+.share-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.share-grid a,
+.share-grid button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--line-dark);
+  background: var(--paper);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+.share-grid a:hover,
+.share-grid button:hover { background: #e7eef8; }
+.share-close {
+  margin-top: 14px;
+  border: 0;
+  background: transparent;
+  color: var(--blue);
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
 }
 
 .ticker {
@@ -526,7 +595,7 @@ textarea { resize: vertical; }
   .site-header { inset: 8px 8px auto 8px; }
   .gallery, .services, .branches, .band-grid, .postula, .footer-grid, .hire-inner { grid-template-columns: 1fr 1fr; }
   .postula, .footer-grid, .gallery { grid-template-columns: 1fr; }
-  .hire-inner { display: grid; justify-items: start; }
+  .hire-inner, .apply-banner-inner { display: grid; justify-items: start; }
   .header-cta { display: none; }
   .menu-btn { display: inline-block; }
   .nav {
@@ -546,11 +615,13 @@ textarea { resize: vertical; }
 
 @media (max-width: 640px) {
   .services, .branches, .band-grid, .form-row, .choice, .hire-inner { grid-template-columns: 1fr; }
-  .hire-inner { display: grid; }
+  .hire-inner, .apply-banner-inner { display: grid; justify-items: start; }
   .hire .btn { justify-self: start; }
+  .share-grid { grid-template-columns: 1fr; }
   .gallery img { height: 280px; }
   .section { padding: 64px 0; }
-  .hero h1 { font-size: 2.7rem; }
+  .hero-copy { padding-top: calc(var(--header) + 18px); }
+  .hero h1 { font-size: 2.45rem; }
   .footer-base { flex-direction: column; }
 }
 

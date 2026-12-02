@@ -122,4 +122,64 @@ if (visitLine && visitCount) {
     showVisits(visitsTotal);
   });
 }
+
+const referDialog = document.querySelector("#refer-dialog");
+const referButton = document.querySelector("[data-refer]");
+
+function applyLink() {
+  const url = new URL(location.href);
+  url.hash = "postula";
+  url.search = "";
+  return url.href;
+}
+
+function fillShareLinks() {
+  const link = applyLink();
+  const text = EcoLang.t("refer.message");
+  const subject = EcoLang.t("refer.subject");
+  const set = (kind, href) => {
+    const el = referDialog.querySelector(`[data-share="${kind}"]`);
+    if (el) el.href = href;
+  };
+  set("whatsapp", `https://wa.me/?text=${encodeURIComponent(`${text} ${link}`)}`);
+  set("mail", `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`${text}\n\n${link}`)}`);
+  set("facebook", `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(link)}`);
+  set("linkedin", `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(link)}`);
+  set("x", `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(link)}`);
+}
+
+if (referDialog && referButton) {
+  const more = referDialog.querySelector("[data-share=more]");
+  if (more && navigator.share) more.hidden = false;
+  referButton.addEventListener("click", () => {
+    fillShareLinks();
+    referDialog.showModal();
+  });
+  referDialog.querySelector("[data-refer-close]").addEventListener("click", () => referDialog.close());
+  referDialog.addEventListener("click", (event) => {
+    if (event.target === referDialog) referDialog.close();
+  });
+  referDialog.querySelector("[data-share=copy]").addEventListener("click", async () => {
+    const button = referDialog.querySelector("[data-share=copy]");
+    try {
+      await navigator.clipboard.writeText(applyLink());
+      button.textContent = EcoLang.t("refer.copied");
+      setTimeout(() => { button.textContent = EcoLang.t("refer.copy"); }, 1600);
+    } catch {
+      button.textContent = applyLink();
+    }
+  });
+  if (more) {
+    more.addEventListener("click", async () => {
+      const link = applyLink();
+      try {
+        await navigator.share({
+          title: EcoLang.t("refer.subject"),
+          text: EcoLang.t("refer.message"),
+          url: link
+        });
+      } catch { /* el usuario cerró el menú */ }
+    });
+  }
+}
 })();
