@@ -418,7 +418,7 @@ fieldset { border: 0; margin: 0; padding: 0; }
 .branch-salt-lake { --photo: url("../assets/cities/salt-lake.jpg"); --pos: center 60%; }
 .branch-tulsa { --photo: url("../assets/cities/tulsa.jpg"); --pos: center 40%; }
 .branch-oklahoma-city { --photo: url("../assets/cities/oklahoma-city.jpg"); --pos: center 45%; }
-.branch-tolleson { --photo: url("../assets/cities/tolleson.jpg"); --pos: center 42%; }
+.branch-tolleson { --photo: url("../assets/cities/tolleson.jpg"); --pos: center 58%; }
 .branch-spokane { --photo: url("../assets/cities/spokane.jpg"); --pos: center 45%; }
 .branch-dallas { --photo: url("../assets/cities/dallas.jpg"); --pos: center 48%; }
 .branch.is-new { min-height: 280px; box-shadow: 0 18px 40px rgba(12, 78, 168, 0.28); }
